@@ -2,7 +2,11 @@ command = /usr/bin/zsh
 
 font-family = FiraCode Nerd Font
 copy-on-select = clipboard
+clipboard-read = allow
+clipboard-write = allow
 window-padding-balance = true
+window-width = 100
+window-height = 32
 cursor-style = block
 mouse-hide-while-typing = true
 scrollbar = never
@@ -11,5 +15,4 @@ window-theme = ghostty
 
 gtk-titlebar = true
 gtk-toolbar-style = raised
-gtk-custom-css = ~/.config/ghostty/custom.css
 
