@@ -71,10 +71,28 @@ g.loaded_perl_provider = 0
 g.loaded_ruby_provider = 0
 
 -- Clipboard providers
-if g.is_tmux then
-    g.clipboard = "tmux"
-elseif g.is_ssh then
+-- Copy always goes out as OSC 52: supported by Ghostty, Windows Terminal and tmux
+-- (set-clipboard on), spawns no process (wl-copy 2.2.1 hangs on this session), and
+-- works over ssh.
+-- Paste uses a local tool when one exists, because OSC 52 paste ("+p) requires the
+-- terminal to answer the query, which Windows Terminal and tmux do not.
+local osc52 = require("vim.ui.clipboard.osc52")
+
+local paste
+if g.is_wsl then
+    paste = { "powershell.exe", "-NoLogo", "-NoProfile", "-Command", "Get-Clipboard" }
+elseif vim.fn.executable("xclip") then
+    paste = { "xclip", "-o", "-selection", "clipboard" }
+elseif vim.fn.executable("wl-paste") then
+    paste = { "wl-paste", "--no-newline" }
+end
+
+if paste then
+    g.clipboard = {
+        name = "osc52-copy+local-paste",
+        copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+        paste = { ["+"] = paste, ["*"] = paste },
+    }
+else
     g.clipboard = "osc52"
-elseif vim.fn.executable("wl-copy") then
-    g.clipboard = "wl-copy"
 end

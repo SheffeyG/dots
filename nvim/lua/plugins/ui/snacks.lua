@@ -41,6 +41,7 @@ return {
         bigfile = { enabled = true },
         quickfile = { enabled = true },
         scope = { enabled = true },
+        image = { enabled = true },
         words = { enabled = true },
         input = { enabled = true },
         rename = { enabled = true },
