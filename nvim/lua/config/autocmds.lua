@@ -36,6 +36,7 @@ autocmd({ "BufLeave", "FocusLost" }, {
         local buf = args.buf
         if -- check if the file should be saved
             vim.bo[buf].modified
+            and vim.bo[buf].modifiable
             and not vim.bo[buf].readonly
             and vim.api.nvim_buf_get_name(buf) ~= ""
             and vim.bo[buf].buftype == ""
