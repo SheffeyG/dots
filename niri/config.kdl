@@ -1,16 +1,50 @@
-include "dms/outputs.kdl"
-include "dms/layout.kdl"
-include "dms/colors.kdl"
-include "dms/windowrules.kdl"
-include "dms/binds.kdl"
-include "dms/cursor.kdl"
-include "dms/alttab.kdl"
-include "dms/wpblur.kdl"
+// Display outputs
 
+output "eDP-1" {
+    mode "2160x1440@60.001"
+    scale 2.0
+    position x=0 y=0
+}
 
-//------------------------------------------------
-// General settings
-//------------------------------------------------
+output "HDMI-A-1" {
+    scale 1.25
+}
+
+// Layout and appearance
+
+layout {
+    gaps 2
+    background-color "transparent"
+    focus-ring {
+        width 1
+        active-color "#8bb8d9"
+        inactive-color "#8c9199"
+        urgent-color "#f2b8b5"
+    }
+    border {
+        width 1
+        active-color "#8bb8d9"
+        inactive-color "#8c9199"
+        urgent-color "#f2b8b5"
+    }
+    shadow { color "#00000070"; }
+    tab-indicator {
+        active-color "#42a5f5"
+        inactive-color "#8c9199"
+        urgent-color "#f2b8b5"
+    }
+    insert-hint { color "#42a5f580"; }
+}
+
+recent-windows {
+    highlight {
+        corner-radius 12
+        active-color "#0d47a1"
+        urgent-color "#f2b8b5"
+    }
+}
+
+// Input and session preferences
 
 input {
     workspace-auto-back-and-forth
@@ -33,9 +67,7 @@ prefer-no-csd
 screenshot-path "~/Pictures/screenshots/%Y-%m-%d_%H-%M-%S.png"
 
 
-//------------------------------------------------
-// Spawn sub processes with environment
-//------------------------------------------------
+// Environment and autostart
 
 environment {
     XMODIFIERS "@im=fcitx"
@@ -43,37 +75,48 @@ environment {
     SDL_IM_MODULE "fcitx"
 }
 
+spawn-at-startup "noctalia"
 
-//------------------------------------------------
-// Window rules & layout rules
-//------------------------------------------------
+
+// Layer rules
+
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+
+
+// Window rules (defaults first, then application overrides)
+
 window-rule {
-    opacity 0.9
-    open-maximized true
+    opacity 0.95
     geometry-corner-radius 0
     clip-to-geometry true
+    tiled-state true
     draw-border-with-background false
     background-effect {
         blur true
     }
 }
 
+// Maximize selected application windows to the edges.
 window-rule {
-    match app-id="imv"
-    open-floating true
-    // Empty = let imv pick its own initial size (the imv wrapper computes it
-    // from the image's aspect ratio). Both keys are required: with only one
-    // set, niri ignores it for floating windows.
-    default-column-width {}
-    default-window-height {}
-    opacity 1.0
-    focus-ring {
-        off
-    }
+    match app-id=r#"^com\.mitchellh\.ghostty$"#
+    match app-id=r#"^firefox(-dev)?$"#
+    match app-id=r#"^com\.microsoft\.VSCode$"#
+    exclude app-id=r#"^firefox(-dev)?$"# title="^Picture-in-Picture$"
+    open-maximized-to-edges true
 }
 
 window-rule {
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"^dev\.noctalia\.Noctalia$"#
+    open-floating true
+    open-maximized false
+    opacity 1.0
+}
+
+window-rule {
+    match app-id=r#"^firefox(-dev)?$"# title="^Picture-in-Picture$"
     open-floating true
     default-column-width { proportion 0.5; }
     default-window-height { proportion 0.5; }
@@ -83,10 +126,14 @@ window-rule {
     }
 }
 
+// Desktop portal dialogs and windows with common picker titles.
 window-rule {
-    match app-id="xdg-desktop-portal-gtk"
+    match app-id=r#"^xdg-desktop-portal(?:-|$)"#
+    match title=r#"(?i)^open\s+\S"#
     open-floating true
-    open-focused true
+    open-maximized false
+    default-column-width { proportion 0.5; }
+    default-window-height { proportion 0.5; }
 }
 
 window-rule {
@@ -96,27 +143,28 @@ window-rule {
 }
 
 
-//------------------------------------------------
 // Key bindings
-//------------------------------------------------
 
 binds {
+    // Launchers and session
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+Backslash hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
-    Mod+Space     hotkey-overlay-title="Application Launcher" { spawn "dms" "ipc" "call" "launcher" "toggle"; }
-    Super+Alt+L   hotkey-overlay-title="Lock Screen"  { spawn "dms" "ipc" "call" "lock" "lockAndOutputsOff"; }
+    Mod+Space     hotkey-overlay-title="Application Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Super+Alt+L   hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock && noctalia msg dpms-off"; }
 
-    XF86AudioLowerVolume  allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "3"; }
-    XF86AudioMicMute      allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "micmute"; }
-    XF86AudioMute         allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
-    XF86AudioRaiseVolume  allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "3"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" "backlight:intel_backlight"; }
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" "backlight:intel_backlight"; }
+    // Audio and brightness
+    XF86AudioLowerVolume  allow-when-locked=true { spawn "noctalia" "msg" "volume-down" "3"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
+    XF86AudioMute         allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn "noctalia" "msg" "volume-up" "3"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down" "eDP-1" "5"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "noctalia" "msg" "brightness-up" "eDP-1" "5"; }
 
-    XF86KbdBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-d" "*::kbd_backlight" "set" "5%-"; }
-    XF86KbdBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "-d" "*::kbd_backlight" "set" "+5%"; }
+    XF86KbdBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "keyboard-backlight-down"; }
+    XF86KbdBrightnessUp   allow-when-locked=true { spawn "noctalia" "msg" "keyboard-backlight-up"; }
 
+    // Keyboard navigation and movement
     Mod+H { focus-column-left; }
     Mod+J { focus-window-or-workspace-down; }
     Mod+K { focus-window-or-workspace-up; }
@@ -129,6 +177,7 @@ binds {
     Mod+Ctrl+N { move-column-to-workspace-down; }
     Mod+Ctrl+P { move-column-to-workspace-up; }
 
+    // Mouse wheel navigation and movement
     Mod+WheelScrollDown        cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp          cooldown-ms=150 { focus-workspace-up; }
     Mod+Ctrl+WheelScrollDown   cooldown-ms=150 { move-column-to-workspace-down; }
@@ -137,6 +186,7 @@ binds {
     Mod+Shift+WheelScrollDown  { focus-column-right; }
     Mod+Shift+WheelScrollUp    { focus-column-left; }
 
+    // Numbered workspaces
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
     Mod+3 { focus-workspace 3; }
@@ -157,13 +207,14 @@ binds {
     Mod+Ctrl+8 { move-column-to-workspace 8; }
     Mod+Ctrl+9 { move-column-to-workspace 9; }
 
+    // Column organization
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
 
-    // Switch between columns and bottom.
     Mod+Comma  { consume-window-into-column; }
     Mod+Period { expel-window-from-column; }
 
+    // Window actions and sizing
     Mod+O repeat=false { toggle-overview; }
     Mod+X repeat=false { close-window; }
 
@@ -171,7 +222,7 @@ binds {
     Mod+C { center-column; }
     Mod+M { maximize-column; }
     Mod+F { fullscreen-window; }
-    Mod+V { toggle-window-floating; }
+    Mod+V { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Mod+W { toggle-column-tabbed-display; }
 
     Mod+Minus { set-column-width "-10%"; }
@@ -180,10 +231,13 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
 
-    Print { screenshot; }
+    // Screenshots
+    Print { spawn "noctalia" "msg" "screenshot-region" "--annotate"; }
+    Mod+Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
+    // Compositor controls
     Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
 

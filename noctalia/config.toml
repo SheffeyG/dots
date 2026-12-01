@@ -1,0 +1,43 @@
+[theme]
+builtin = "Noctalia"
+community_palette = "Tokyo Night Storm"
+mode = "dark"
+source = "community"
+wallpaper_scheme = "m3-content"
+
+[bar.default]
+widget_spacing = 16
+
+[keybinds]
+down = ["Down", "Ctrl+n"]
+up = ["Up", "Ctrl+p"]
+
+[widget.clock.actions]
+left = "panel-toggle control-center"
+
+[widget.control-center]
+enabled = false
+
+[widget.media]
+enabled = false
+
+[widget.workspaces]
+separator = " "
+
+[dock]
+auto_hide_reveal_delay_ms = 50
+enabled = true
+layer = "overlay"
+main_axis_padding = 30
+reserve_space = false
+smart_auto_hide = true
+
+[hot_corners]
+delay_ms = 500
+enabled = true
+
+[hot_corners.bottom_left]
+action = "launcher"
+
+[hot_corners.bottom_right]
+action = "window_switcher"

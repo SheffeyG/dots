@@ -81,10 +81,10 @@ local osc52 = require("vim.ui.clipboard.osc52")
 local paste
 if g.is_wsl then
     paste = { "powershell.exe", "-NoLogo", "-NoProfile", "-Command", "Get-Clipboard" }
-elseif vim.fn.executable("xclip") then
-    paste = { "xclip", "-o", "-selection", "clipboard" }
-elseif vim.fn.executable("wl-paste") then
+elseif vim.env.WAYLAND_DISPLAY and vim.fn.executable("wl-paste") == 1 then
     paste = { "wl-paste", "--no-newline" }
+elseif vim.env.DISPLAY and vim.fn.executable("xclip") == 1 then
+    paste = { "xclip", "-o", "-selection", "clipboard" }
 end
 
 if paste then

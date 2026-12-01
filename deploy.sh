@@ -59,10 +59,10 @@ copy    .gitconfig
 link    nvim    .config
 ldir    bin     .local
 
-if [[ "$1" == "linux" ]]; then
+if [[ "$1" == "niri" ]]; then
     link    niri         .config
+    link    noctalia     .config
     link    ghostty      .config
-    link    alacritty    .config
-    link    way-edges    .config
+    copy    .face        .
 fi
 
