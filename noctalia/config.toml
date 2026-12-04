@@ -39,5 +39,3 @@ enabled = true
 [hot_corners.bottom_left]
 action = "launcher"
 
-[hot_corners.bottom_right]
-action = "window_switcher"

@@ -106,6 +106,7 @@ window-rule {
     match app-id=r#"^com\.microsoft\.VSCode$"#
     exclude app-id=r#"^firefox(-dev)?$"# title="^Picture-in-Picture$"
     open-maximized-to-edges true
+    default-column-width { proportion 1.0; }
 }
 
 window-rule {
@@ -150,7 +151,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+Backslash hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
-    Mod+Space     hotkey-overlay-title="Application Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Space     hotkey-overlay-title="App Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Super+Alt+L   hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock && noctalia msg dpms-off"; }
 
     // Audio and brightness
@@ -220,9 +221,8 @@ binds {
 
     Mod+R { switch-preset-column-width; }
     Mod+C { center-column; }
-    Mod+M { maximize-column; }
+    Mod+M { maximize-window-to-edges; }
     Mod+F { fullscreen-window; }
-    Mod+V { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Mod+W { toggle-column-tabbed-display; }
 
     Mod+Minus { set-column-width "-10%"; }
@@ -231,15 +231,12 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
 
-    // Screenshots
+    // CLipboard and Screenshots
+    Mod+V { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Print { spawn "noctalia" "msg" "screenshot-region" "--annotate"; }
     Mod+Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
-
-    // Compositor controls
-    Mod+Shift+E { quit; }
-    Ctrl+Alt+Delete { quit; }
 
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 }

@@ -8,7 +8,7 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
     once = true,
     callback = function()
         local servers = {
-            "basedpyright",
+            "ty",
             "bashls",
             "clangd",
             "lua_ls",
