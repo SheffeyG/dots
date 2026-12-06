@@ -1,9 +1,7 @@
 // Display outputs
 
 output "eDP-1" {
-    mode "2160x1440@60.001"
-    scale 2.0
-    position x=0 y=0
+    scale 1.5
 }
 
 output "HDMI-A-1" {
