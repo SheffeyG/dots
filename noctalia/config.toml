@@ -39,3 +39,6 @@ enabled = true
 [hot_corners.bottom_left]
 action = "launcher"
 
+[hot_corners.bottom_right]
+action = "command"
+command = "niri msg action toggle-overview"
