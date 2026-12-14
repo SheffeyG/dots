@@ -56,7 +56,7 @@ input {
     }
 
     mouse {
-        accel-speed -0.4
+        accel-speed -0.6
     }
 }
 
@@ -112,6 +112,7 @@ window-rule {
     match app-id=r#"^com\.mitchellh\.ghostty$"#
     match app-id=r#"^firefox(-dev)?$"#
     match app-id=r#"^com\.microsoft\.VSCode$"#
+    match app-id=r#"^MeshLab"#
     exclude app-id=r#"^firefox(-dev)?$"# title="^Picture-in-Picture$"
     open-maximized-to-edges true
     default-column-width { proportion 1.0; }

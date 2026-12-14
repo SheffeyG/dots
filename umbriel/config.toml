@@ -1,0 +1,110 @@
+[general]
+autostart = ["noctalia"]
+show_cheatsheet = false
+xwayland_native_resolution = true
+
+[environment]
+XMODIFIERS = "@im=fcitx"
+QT_IM_MODULE = "fcitx"
+SDL_IM_MODULE = "fcitx"
+
+[output."eDP-1"]
+scale = 1.5
+
+[output."HDMI-A-1"]
+scale = 1.25
+
+[layout]
+gap = 2
+client_maximize = "edges"
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_underfull_strip = false
+
+[workspaces]
+back_and_forth = true
+
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.Noctalia$'
+default_floating = true
+
+[[window_rule]]
+match.app_id = '^[Ww][XxEe][Ww][Oo][Rr][Kk]([.][Ee][Xx][Ee])?$'
+default_floating = true
+border_width = 0
+outer_border_width = 0
+
+[input.touchpad]
+tap_and_drag = true
+natural_scroll = true
+sensitivity = 0.2
+
+[input.mouse]
+sensitivity = -0.6
+
+[appearance]
+border_width = 1
+corner_radius = 0
+
+[colors]
+background = "#00000000"
+shadow = "#00000070"
+insert_hint = "#42a5f580"
+error = "#f2b8b5"
+
+[colors.border]
+focused = "#8bb8d9"
+unfocused = "#8c9199"
+
+[colors.tab_bar]
+active = "#42a5f5"
+active_unfocused = "#8c9199"
+urgent = "#f2b8b5"
+
+[keybinds]
+"Mod+Backslash" = { action = "spawn ghostty", repeat = false }
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+L" = "column-move-right"
+"Mod+Ctrl+J" = "column-move-to-workspace-next"
+"Mod+Ctrl+K" = "column-move-to-workspace-previous"
+
+"Mod+WheelDown" = { action = "window-focus-left", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "window-focus-left", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "window-focus-or-workspace-down", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "window-focus-or-workspace-up", cooldown_ms = 150 }
+
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Comma" = "window-consume-from-right"
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+X" = { action = "window-close", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+C" = "column-center"
+"Mod+M" = "window-toggle-maximize-to-edges"
+"Mod+F" = "window-toggle-fullscreen"
+"Mod+W" = "column-toggle-tabbed"
+"Mod+Minus" = "window-modify-primary-extent -0.10"
+"Mod+Equal" = "window-modify-primary-extent 0.10"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.10"
+"Mod+Shift+Equal" = "window-modify-secondary-extent 0.10"
+
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-region --annotate", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 3", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 3", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down eDP-1 5", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up eDP-1 5", allow_when_locked = true }
+"XF86KbdBrightnessDown" = { action = "spawn noctalia msg keyboard-backlight-down", allow_when_locked = true }
+"XF86KbdBrightnessUp" = { action = "spawn noctalia msg keyboard-backlight-up", allow_when_locked = true }

@@ -51,18 +51,18 @@ function ldir() {
 
 # set -ex
 
-link    .zshrc
-link    .p10k.zsh
-link    .tmux.conf
-copy    .gitconfig
+link    .zshrc           .
+link    .p10k.zsh        .
+link    .tmux.conf       .
+copy    .gitconfig       .
 
 link    nvim    .config
 ldir    bin     .local
 
-if [[ "$1" == "niri" ]]; then
+if [[ "$1" == "gui" ]]; then
     link    niri         .config
+    link    umbriel      .config
     link    noctalia     .config
     link    ghostty      .config
     copy    .face        .
 fi
-

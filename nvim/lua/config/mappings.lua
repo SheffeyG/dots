@@ -4,10 +4,9 @@ local keymap = vim.keymap.set
 keymap("", "<C-a>", "<Nop>", { unique = true, desc = "which_key_ignore" })
 keymap("", "<C-x>", "<Nop>", { unique = true, desc = "which_key_ignore" })
 
--- Shortcut aliases
+-- Shortcuts
 keymap("i", "jk", "<Esc>", { desc = "Esc Alias" })
 keymap("n", "U", "<C-r>", { desc = "Redo Alias" })
-keymap("n", "<Esc>", "<CMD>noh<CR>", { desc = "Clear highlights" })
 keymap("n", "<C-a>", "<CMD>keepjumps normal! ggVG<CR>", { desc = "Select All" })
 
 -- Comment
@@ -51,3 +50,40 @@ keymap("t", "<C-x>", "<C-\\><C-N>", { desc = "Escape terminal mode" })
 
 -- Marks
 keymap("n", "dm", ":delmarks ", { desc = "Delete Marks" })
+
+-- Multicursor
+local multicursor_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+keymap("n", "<C-M-j>", "1Qj1q=", { desc = "Add cursor below" })
+keymap("n", "<C-M-k>", "1Qk1q=", { desc = "Add cursor above" })
+keymap("n", "<Esc>", function()
+    vim.cmd.nohlsearch()
+    vim.api.nvim_buf_clear_namespace(0, multicursor_ns, 0, -1)
+end, { desc = "Clear search highlights and multicursors" })
+keymap("n", "=", function()
+    local api = vim.api
+    local primary = api.nvim_win_get_cursor(0)
+    local primary_row = primary[1] - 1
+    local columns = { [primary_row] = primary[2] }
+    -- Keep only one cursor per line, preferring the primary cursor.
+    for _, mark in ipairs(api.nvim_buf_get_extmarks(0, multicursor_ns, 0, -1, {})) do
+        columns[mark[2]] = columns[mark[2]] or mark[3]
+    end
+
+    local widths, target = {}, 0
+    for row, col in pairs(columns) do
+        local line = api.nvim_buf_get_lines(0, row, row + 1, true)[1]
+        widths[row] = vim.fn.strdisplaywidth(line:sub(1, col))
+        target = math.max(target, widths[row])
+    end
+
+    local changed = false
+    for row, col in pairs(columns) do
+        local pad = target - widths[row]
+        if pad > 0 then
+            if changed then vim.cmd.undojoin() end
+            api.nvim_buf_set_text(0, row, col, row, col, { string.rep(" ", pad) })
+            if row == primary_row then api.nvim_win_set_cursor(0, { row + 1, col + pad }) end
+            changed = true
+        end
+    end
+end, { desc = "Align multicursors" })
