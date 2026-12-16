@@ -26,6 +26,10 @@ center_underfull_strip = false
 back_and_forth = true
 
 [[window_rule]]
+match.title = '^([Oo]pen|[Ss]ave)([[:space:][:punct:]]|…|$)'
+default_floating = true
+
+[[window_rule]]
 match.app_id = '^dev\.noctalia\.Noctalia$'
 default_floating = true
 
@@ -34,6 +38,7 @@ match.app_id = '^[Ww][XxEe][Ww][Oo][Rr][Kk]([.][Ee][Xx][Ee])?$'
 default_floating = true
 border_width = 0
 outer_border_width = 0
+shadow = false
 
 [input.touchpad]
 tap_and_drag = true

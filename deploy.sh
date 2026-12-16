@@ -1,68 +1,47 @@
 #!/usr/bin/env bash
+set -euo pipefail
+shopt -s nullglob
 
-SOURCE="$(cd "$(dirname "$BASH_SOURCE[0]")" && pwd)"
-TARGET="$HOME"
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
-function link() {
-    local file="$SOURCE/$1"
-    local dest="$TARGET/${2:+$2/}$1"
+# Deploy paths relative to the repository, preserving their directory structure.
+deploy() {
+    local mode=$1 root=$2 src dest
+    shift 2
 
-    mkdir -p "$(dirname "$dest")"
+    for src in "$@"; do
+        dest="$root/$src"
 
-    if [ ! -e "$file" ]; then
-        echo "[LINK] Skipped, source '$file' doesn't exist."
-        return
-    elif [ -L "$dest" ]; then
-        echo "[LINK] Skipped, target '$dest' already symlinked."
-        return
-    elif [ -e "$dest" ]; then
-        echo "[LINK] Skipped, target '$dest' exists but not a symlink."
-        return
-    fi
+        if [[ ! -e "$src" ]]; then
+            echo "Missing source: $src" >&2
+            continue
+        elif [[ "$src" -ef "$dest" ]]; then
+            continue
+        elif [[ -L "$dest" && "$mode" == link ]]; then
+            echo "Conflict: $dest -> $(readlink "$dest") (expected $PWD/$src)" >&2
+            continue
+        elif [[ -e "$dest" || -L "$dest" ]]; then
+            echo "Skipped: $dest already exists"
+            continue
+        fi
 
-    ln -s "$file" "$dest" && echo "[LINK] $file -> $dest"
-}
-
-function copy() {
-    local file="$SOURCE/$1"
-    local dest="$TARGET/${2:+$2/}$1"
-
-    mkdir -p "$(dirname "$dest")"
-
-    if [ ! -e "$file" ]; then
-        echo "[COPY] Skipped, source '$file' doesn't exist."
-        return
-    elif [ -e "$dest" ]; then
-        echo "[COPY] Skipped, target '$dest' already exists."
-        return
-    fi
-
-    cp -r "$file" "$dest" && echo "[COPY] $file -> $dest"
-}
-
-function ldir() {
-    local sourcepath="$1"
-    local targetpath="$2"
-
-    for source in "$sourcepath"/*; do
-        link "$source" "$targetpath"
+        mkdir -p -- "${dest%/*}"
+        case "$mode" in
+            link) ln -s -- "$PWD/$src" "$dest" ;;
+            copy) cp -R -- "$src" "$dest" ;;
+            *) echo "Unknown deployment mode: $mode" >&2; return 1 ;;
+        esac
+        echo "[$mode] $src -> $dest"
     done
 }
 
-# set -ex
+deploy link "$HOME" .zshrc .p10k.zsh .tmux.conf
+deploy copy "$HOME" .gitconfig
+deploy link "$HOME/.config" nvim
+deploy link "$HOME/.local" bin/*
 
-link    .zshrc           .
-link    .p10k.zsh        .
-link    .tmux.conf       .
-copy    .gitconfig       .
-
-link    nvim    .config
-ldir    bin     .local
-
-if [[ "$1" == "gui" ]]; then
-    link    niri         .config
-    link    umbriel      .config
-    link    noctalia     .config
-    link    ghostty      .config
-    copy    .face        .
+if [[ ${1:-} == gui ]]; then
+    deploy link "$HOME/.config" niri umbriel ghostty noctalia/config.toml
+    deploy link "$HOME/.local/share" noctalia/plugins/*
+    deploy copy "$HOME" .face
 fi

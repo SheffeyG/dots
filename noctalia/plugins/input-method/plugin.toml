@@ -1,0 +1,53 @@
+id = "sheffey/input-method"
+name = "Input Method"
+version = "2.0.0"
+plugin_api = 54
+author = "sheffey"
+description = "Fcitx5-Rime focus rules and per-app language memory for Umbriel and Niri."
+dependencies = ["busctl"]
+tags = ["utility"]
+icon = "keyboard"
+
+[[setting]]
+key = "active"
+type = "bool"
+label_key = "active"
+default = true
+
+[[setting]]
+key = "fallback"
+type = "select"
+label_key = "fallback"
+description_key = "hint"
+default = "preserve"
+options = [
+  { value = "preserve", label_key = "preserve" },
+  { value = "native", label_key = "native" },
+  { value = "ascii", label_key = "ascii" },
+  { value = "restore", label_key = "restore" }
+]
+
+[[setting]]
+key = "apps"
+type = "string_map"
+label_key = "apps"
+description_key = "apps_hint"
+default = {}
+
+[[setting]]
+key = "titles"
+type = "string_map"
+label_key = "titles"
+description_key = "titles_hint"
+default = { "terminal|=codex" = "native,ascii", "terminal|=pi" = "native,ascii", "terminal|^π - " = "native,ascii" }
+
+[[setting]]
+key = "panes"
+type = "string_map"
+label_key = "panes"
+description_key = "panes_hint"
+default = { codex = "native,ascii", pi = "native,ascii" }
+
+[[service]]
+id = "focus"
+entry = "service.luau"

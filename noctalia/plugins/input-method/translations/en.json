@@ -1,0 +1,16 @@
+{
+  "active": "Automatic switching",
+  "fallback": "Unmatched applications",
+  "hint": "Use native, ascii, preserve or restore (entry only). Optionally add an exit mode after a comma.",
+  "preserve": "Keep current mode",
+  "native": "Native input",
+  "ascii": "ASCII",
+  "restore": "Remember per app",
+  "apps": "Application IDs",
+  "apps_hint": "Match the exact app ID. For example, firefox → restore remembers the last mode used in Firefox.",
+  "titles": "Window titles",
+  "titles_hint": "Match any part of a title. Use = for an exact match or ^ for a prefix. For example, firefox|Docs → ascii.",
+  "panes": "tmux commands",
+  "panes_hint": "Pane commands take priority. codex → native,ascii selects native input on entry and ASCII on exit.",
+  "invalid": "Invalid input method rule"
+}
