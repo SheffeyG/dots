@@ -14,18 +14,32 @@ noctalia msg settings-open-plugin sheffey/input-method
 
 ## Rules
 
-Rules match in the order shown below. Unmatched apps default to `preserve`.
+Use the application map for app-specific behavior, such as `firefox → restore`.
+For terminals, one list of literal prefixes matches both the window title and
+the tmux foreground command. The defaults are `codex`, `pi`, and `π - `.
+Moving between tasks that share the prefix list keeps manual input changes.
+The entry mode applies when entering the group. With `restore`, each matched
+key still recalls its own saved mode.
+
+**Show advanced rule overrides** exposes the original title and command maps.
+Saved mappings stay active even when these fields are hidden. An explicit
+mapping overrides the shared policy for the same matcher. Clear the matching
+list entries to turn off unwanted terminal defaults.
+
+A focused tmux pane supplies the command to match. When no pane command is
+available, the plugin uses the window title. If the selected match fails,
+the app rule applies, followed by the default (`preserve`).
 
 | Priority | Match | Mode |
 | --- | --- | --- |
 | 1. tmux command | `codex` | `native,ascii` |
-| 2. Window title | `firefox\|Docs` | `ascii` |
-| 3. App ID | `firefox` | `restore` |
+| 1. Window title (no pane command) | `firefox\|Docs` | `ascii` |
+| 2. App ID | `firefox` | `restore` |
 
 Use `native` (current Rime schema), `ascii` (direct input), `preserve` (keep the current mode), or `restore` (recall the last mode).
 An optional exit mode after a comma applies only when the next app has no matching rule and the default is `preserve`. Use `restore` on entry only.
 
-Titles match substrings by default. Use `=exact`, `^prefix`, or `app_id|text` to narrow a match.
+Advanced title overrides match substrings by default. Use `=exact`, `^prefix`, or `app_id|text` to narrow a match.
 
 ## Terminals
 

@@ -1,0 +1,10 @@
+{
+  "active": "Minimize floating windows when a tiled window gains focus",
+  "delay_ms": "Delay (ms)",
+  "excluded_apps": "Excluded applications",
+  "excluded_hint": "Enter exact app IDs such as wxwork.exe or firefox. Case is ignored.",
+  "skip_dialogs": "Exclude child windows and dialogs",
+  "skip_pinned": "Exclude pinned windows",
+  "skip_fullscreen": "Exclude fullscreen windows",
+  "keep_same_app": "Keep windows visible when switching within an app"
+}

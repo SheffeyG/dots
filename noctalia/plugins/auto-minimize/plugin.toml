@@ -1,0 +1,58 @@
+id = "sheffey/auto-minimize"
+name = "Auto Minimize"
+version = "1.0.0"
+plugin_api = 54
+author = "sheffey"
+description = "Minimize floating Umbriel windows when focus moves to a tiled window."
+tags = ["utility"]
+icon = "minimize"
+
+[[setting]]
+key = "active"
+type = "bool"
+label_key = "active"
+default = true
+
+[[setting]]
+key = "delay_ms"
+type = "int"
+label_key = "delay_ms"
+default = 100
+min = 0
+max = 5000
+step = 50
+
+[[setting]]
+key = "excluded_apps"
+type = "string_list"
+label_key = "excluded_apps"
+description_key = "excluded_hint"
+default = []
+
+[[setting]]
+key = "skip_dialogs"
+type = "bool"
+label_key = "skip_dialogs"
+default = true
+
+[[setting]]
+key = "skip_pinned"
+type = "bool"
+label_key = "skip_pinned"
+default = true
+
+[[setting]]
+key = "skip_fullscreen"
+type = "bool"
+label_key = "skip_fullscreen"
+default = true
+
+[[setting]]
+key = "keep_same_app"
+type = "bool"
+label_key = "keep_same_app"
+default = true
+
+[[service]]
+id = "focus"
+entry = "service.luau"

@@ -1,16 +1,22 @@
 {
   "active": "自动切换输入法",
   "fallback": "未匹配应用的默认行为",
-  "hint": "规则格式为「进入模式,离开模式」，离开模式可省略。可选 native（原生输入）、ascii（ASCII 直通）、restore（记忆，仅进入时）或 preserve（保持）。",
+  "hint": "有 tmux 前台命令时按命令匹配，否则按窗口标题匹配。未命中时依次使用应用规则和默认行为。",
   "preserve": "保持当前状态",
   "native": "原生输入",
   "ascii": "ASCII 直通",
   "restore": "按应用记忆",
+  "terminals": "终端应用 ID",
+  "terminals_hint": "用于匹配 terminal 标题规则和识别 tmux 所在终端。应用 ID 忽略大小写。",
   "apps": "应用 ID",
   "apps_hint": "精确匹配应用 ID。例如 firefox → restore，恢复上次使用的输入模式。",
   "titles": "窗口标题",
   "titles_hint": "默认匹配标题中的任意片段。用 = 精确匹配，^ 匹配开头。可限定应用，如 firefox|文档 → ascii。",
   "panes": "tmux 前台命令",
   "panes_hint": "优先匹配前台命令。例如 codex → native,ascii，进入时切换为原生输入，离开时切换为 ASCII 直通。",
-  "invalid": "输入法规则无效"
+  "invalid": "输入法规则无效",
+  "terminal_entry": "终端规则 · 进入时",
+  "terminal_exit": "终端规则 · 离开时",
+  "show_advanced": "显示高级覆盖规则",
+  "terminal_prefixes": "终端标题或 tmux 前台命令的前缀"
 }

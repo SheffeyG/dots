@@ -1,0 +1,10 @@
+{
+  "active": "聚焦平铺窗口时自动最小化浮动窗口",
+  "delay_ms": "失焦延迟（毫秒）",
+  "excluded_apps": "排除的应用",
+  "excluded_hint": "按应用 ID 精确匹配，忽略大小写。例如 wxwork.exe 或 firefox。",
+  "skip_dialogs": "排除子窗口和对话框",
+  "skip_pinned": "排除置顶窗口",
+  "skip_fullscreen": "排除全屏窗口",
+  "keep_same_app": "在同一应用的窗口间切换时保持显示"
+}

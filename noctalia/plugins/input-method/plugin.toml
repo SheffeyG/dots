@@ -1,6 +1,6 @@
 id = "sheffey/input-method"
 name = "Input Method"
-version = "2.0.0"
+version = "2.1.0"
 plugin_api = 54
 author = "sheffey"
 description = "Fcitx5-Rime focus rules and per-app language memory for Umbriel and Niri."
@@ -35,18 +35,62 @@ description_key = "apps_hint"
 default = {}
 
 [[setting]]
+key = "terminals"
+type = "string_list"
+label_key = "terminals"
+description_key = "terminals_hint"
+default = ["com.mitchellh.ghostty", "ghostty", "alacritty"]
+
+[[setting]]
+key = "terminal_entry"
+type = "select"
+label_key = "terminal_entry"
+default = "native"
+options = [
+  { value = "native", label_key = "native" },
+  { value = "ascii", label_key = "ascii" },
+  { value = "restore", label_key = "restore" },
+  { value = "preserve", label_key = "preserve" },
+]
+
+[[setting]]
+key = "terminal_exit"
+type = "select"
+label_key = "terminal_exit"
+default = "ascii"
+options = [
+  { value = "preserve", label_key = "preserve" },
+  { value = "native", label_key = "native" },
+  { value = "ascii", label_key = "ascii" },
+]
+
+[[setting]]
+key = "terminal_prefixes"
+type = "string_list"
+label_key = "terminal_prefixes"
+default = ["codex", "pi", "π - "]
+
+[[setting]]
+key = "show_advanced"
+type = "bool"
+label_key = "show_advanced"
+default = false
+
+[[setting]]
 key = "titles"
+visible_when = { key = "show_advanced", values = [true] }
 type = "string_map"
 label_key = "titles"
 description_key = "titles_hint"
-default = { "terminal|=codex" = "native,ascii", "terminal|=pi" = "native,ascii", "terminal|^π - " = "native,ascii" }
+default = {}
 
 [[setting]]
 key = "panes"
+visible_when = { key = "show_advanced", values = [true] }
 type = "string_map"
 label_key = "panes"
 description_key = "panes_hint"
-default = { codex = "native,ascii", pi = "native,ascii" }
+default = {}
 
 [[service]]
 id = "focus"

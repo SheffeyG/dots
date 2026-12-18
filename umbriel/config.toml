@@ -28,13 +28,14 @@ back_and_forth = true
 [[window_rule]]
 match.title = '^([Oo]pen|[Ss]ave)([[:space:][:punct:]]|…|$)'
 default_floating = true
+default_floating_size = { width = 0.5, height = 0.5 }
 
 [[window_rule]]
 match.app_id = '^dev\.noctalia\.Noctalia$'
 default_floating = true
 
 [[window_rule]]
-match.app_id = '^[Ww][XxEe][Ww][Oo][Rr][Kk]([.][Ee][Xx][Ee])?$'
+match.app_id = '^(wechat|wxwork)'
 default_floating = true
 border_width = 0
 outer_border_width = 0

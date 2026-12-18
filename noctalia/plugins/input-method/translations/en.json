@@ -1,16 +1,22 @@
 {
   "active": "Automatic switching",
   "fallback": "Unmatched applications",
-  "hint": "Use native, ascii, preserve or restore (entry only). Optionally add an exit mode after a comma.",
+  "hint": "Match the focused tmux command if available, otherwise the window title. Then use the app rule or the default.",
   "preserve": "Keep current mode",
   "native": "Native input",
   "ascii": "ASCII",
   "restore": "Remember per app",
+  "terminals": "Terminal app IDs",
+  "terminals_hint": "Used by terminal title rules and tmux detection. App IDs are case-insensitive.",
   "apps": "Application IDs",
   "apps_hint": "Match the exact app ID. For example, firefox → restore remembers the last mode used in Firefox.",
   "titles": "Window titles",
   "titles_hint": "Match any part of a title. Use = for an exact match or ^ for a prefix. For example, firefox|Docs → ascii.",
   "panes": "tmux commands",
   "panes_hint": "Pane commands take priority. codex → native,ascii selects native input on entry and ASCII on exit.",
-  "invalid": "Invalid input method rule"
+  "invalid": "Invalid input method rule",
+  "terminal_entry": "Terminal rule · On entry",
+  "terminal_exit": "Terminal rule · On exit",
+  "show_advanced": "Show advanced rule overrides",
+  "terminal_prefixes": "Terminal title or tmux command starts with"
 }
